@@ -6,14 +6,14 @@
 
 /* Let the ocean drift behind every page, while respecting reduced-motion settings. */
 body::before{
-  inset:-4%;
-  background-size:auto, 110% auto;
-  animation:ocean-drift 20s ease-in-out infinite alternate;
-  will-change:transform,background-position;
+  inset:-12%;
+  background-size:auto, cover;
+  animation:ocean-drift 7s ease-in-out infinite alternate;
+  will-change:transform;
 }
 @keyframes ocean-drift{
-  from{transform:translate3d(-1.5%,0,0) scale(1.03);background-position:center,42% 44%}
-  to{transform:translate3d(1.5%,-1.2%,0) scale(1.10);background-position:center,60% 56%}
+  from{transform:translate3d(-8%,-3%,0) scale(1.04)}
+  to{transform:translate3d(8%,3%,0) scale(1.04)}
 }
 @media(max-width:560px){
   .brand{font-size:15px;letter-spacing:-.5px;gap:5px;white-space:nowrap}
