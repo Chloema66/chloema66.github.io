@@ -3,3 +3,22 @@
 @media(min-width:1600px){header,main,.footer{max-width:1320px}.bio{padding:42px 48px}}@media(max-width:1320px){header,main,.footer{margin-left:32px;margin-right:32px}}@media(max-width:850px){.layout{grid-template-columns:1fr}.bio{padding:32px}.right{grid-template-columns:1fr 1fr}.music,.gallery{grid-column:1/-1}.hello{display:block}.hello p{margin-top:8px}.work-grid{grid-template-columns:1fr}.location{display:none}header{grid-template-columns:1fr auto}.video-screen{min-height:175px}.footer{flex-wrap:wrap}}@media(max-width:560px){header,main,.footer{margin-left:16px;margin-right:16px}header{padding:22px 0 26px;gap:12px}.brand{font-size:17px}.brand span{font-size:26px}.nav a{padding:7px 14px;font-size:13px}.topline{font-size:12px}.topline .eyebrow{font-size:10px;letter-spacing:1.3px}.bio{padding:27px 24px}.bio h1{letter-spacing:-1.4px}.right{grid-template-columns:1fr}.hello{display:flex}.music{padding:23px}.music-body{grid-template-columns:105px 1fr;gap:17px}.album{width:105px;height:105px}.track-title{font-size:22px}.panel{border-radius:22px}.project,.journal{padding:26px}.footer{font-size:11px}.photo{height:190px}.video-screen{min-height:0}.page-title{padding-top:18px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .playlist-intro{font-size:14px;color:#c5dbe6;margin-top:6px}.music .inline-player{height:352px;margin-top:18px}.music-note a{text-decoration:underline;text-underline-offset:3px}.photos:has(.photo:only-child){grid-template-columns:1fr}
+
+/* Let the ocean drift behind every page, while respecting reduced-motion settings. */
+body::before{
+  inset:-4%;
+  background-size:auto, 110% auto;
+  animation:ocean-drift 20s ease-in-out infinite alternate;
+  will-change:transform,background-position;
+}
+@keyframes ocean-drift{
+  from{transform:translate3d(-1.5%,0,0) scale(1.03);background-position:center,42% 44%}
+  to{transform:translate3d(1.5%,-1.2%,0) scale(1.10);background-position:center,60% 56%}
+}
+@media(max-width:560px){
+  .brand{font-size:15px;letter-spacing:-.5px;gap:5px;white-space:nowrap}
+  .nav a{padding:7px 10px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none;transform:none;background-position:center}
+}
