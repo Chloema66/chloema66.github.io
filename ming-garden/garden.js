@@ -54,17 +54,20 @@ const now=()=>performance.now(),clamp=n=>Math.max(0,Math.min(1,n)),ease=t=>t*t*(
 function route(){
  let id=location.hash.slice(1),i=0;
  if(['accounting','controlling'].includes(id)){i=+(id==='controlling');id='germany'}
- if(!Object.hasOwn(stories,id)){if(modal.open)modal.close();return}
- visited=id;show(id,i)
+ const routes={kuaishou:['work',1],yodo1:['work',2],shop:['work',3],esmt:['germany',2],'peace-run':['volunteer',1],'after-hours':['life',1],languages:['life',2]};
+ if(Object.hasOwn(routes,id))[id,i]=routes[id];
+ if(id==='capcut'||id==='ai-edit'){i=0;id='work'}
+if(!Object.hasOwn(stories,id)){if(modal.open)modal.close();return}
+ visited=id;show(id,i);if(location.hash==="#ai-edit")$("#idea").click()
 }
 modal.addEventListener('close',()=>{
  if(modal.open)return;
  if(location.hash)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
  let i=groups.findIndex(g=>g[0]===visited);if(i<0||seen.has(i))return;
- from=locationX(now());seen.add(i);pads[i].classList.add('seen');to=414+seen.size*157;finish=seen.size===5;start=now();petTime=-5000;wake()
+ from=locationX(now());seen.add(i);markMobile(i,true);pads[i].classList.add('seen');to=414+seen.size*157;finish=seen.size===5;start=now();petTime=-5000;wake()
 })
 addEventListener('hashchange',route);
-again.onclick=()=>{seen.clear();pads.forEach(p=>p.classList.remove('seen'));finish=false;from=to=414;petTime=start=-5000;again.hidden=true;wake()}
+again.onclick=()=>{seen.clear();groups.forEach((_,i)=>markMobile(i,false));pads.forEach(p=>p.classList.remove('seen'));finish=false;from=to=414;petTime=start=-5000;again.hidden=true;wake()}
 pet.onclick=()=>{petTime=now();pat++;wake()}
 const path=(id,d)=>$('#'+id).setAttribute('d',d),tr=(id,x,y,r=0,sx=1,sy=sx)=>$('#'+id).setAttribute('transform','translate('+x+' '+y+') rotate('+r+') scale('+sx+' '+sy+')');
 const locationX=t=>from+(to-from)*ease(clamp((t-start)/920));
@@ -255,7 +258,7 @@ function paintWater(){
  let prev=-100,frame;
  function drawPond(ms){
  if(quiet.matches||pond.hidden)return;
- if(ms-prev>=32&&!modal.open&&!document.hidden){
+ if(ms-prev>=32&&!modal.open&&!document.hidden&&!matchMedia("(max-aspect-ratio:1/1)").matches){
  prev=ms;
  for(let i=0;i<5;i++){lift[i]+=(hoverPads[i]-lift[i])*.21;lean[i]+=(tiltPads[i]-lean[i])*.18}
  render(ms*.001);still.style.visibility='hidden'
@@ -290,3 +293,21 @@ function moveFly(t){
  const [x,y]=spots[k%spots.length],[a,b]=spots[(k+1)%spots.length];
  tr('fly',x+(a-x)*u+Math.sin(t/470)*4,y+(b-y)*u-95*Math.sin(u*Math.PI)+Math.sin(t/335)*2,19*Math.sin(t/990)+(a-x)*.05*Math.sin(u*Math.PI),.93)
 }
+
+const pool=$('#mobileWater');
+function markMobile(i,on){pool.querySelectorAll('button')[i].classList.toggle('seen',on)}
+groups.forEach(([id,label],i)=>{
+ const [x,y,l,t]=[[25,28,12,13],[76,30,83,12],[53,51,17,43],[77,66,85,83],[26,74,15,91]][i];
+ const b=document.createElement('button');b.innerHTML='<span>'+label+'</span>';
+ Object.assign(b.style,{left:x+'%',top:y+'%'});
+ b.style.setProperty('--dx',(l-x)+'cqw');b.style.setProperty('--dy',(t-y)+'cqh');
+ b.onclick=()=>navigate(id);pool.append(b);
+})
+let dropTime=-500;
+function splash(e){
+ if(quiet.matches||now()-dropTime<110)return;
+ dropTime=now();const r=pool.getBoundingClientRect(),d=document.createElement('i');
+ d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';pool.append(d);
+ d.animate([{opacity:.86,transform:'translate(-50%,-50%) scale(.1)'},{opacity:0,transform:'translate(-50%,-50%) scale(1.35)'}],{duration:940,easing:'ease-out'}).onfinish=()=>d.remove()
+}
+pool.onpointerdown=splash;pool.onpointermove=e=>{if(e.buttons)splash(e)}
