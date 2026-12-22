@@ -1,0 +1,112 @@
+*{box-sizing:border-box}
+:root{--hand:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;--red:#aa372a;color:#1d1c19;font-family:Arial,sans-serif}
+body{margin:0;display:grid;place-items:center;min-height:100svh;overflow-x:hidden}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{padding:0;background:none;border:none}
+button:hover,a:hover,small{color:var(--red)}
+main{position:relative;width:min(100vw,178svh);aspect-ratio:1672/941;isolation:isolate}
+h1{position:absolute;margin:0;width:33%;aspect-ratio:750/277;overflow:hidden;left:9%;top:12%}
+h1 img{position:absolute;width:223%;left:-17%;top:-39%}
+#scene,#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#scene{z-index:-1}
+#actors{pointer-events:none}
+.ink{stroke:#181715;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.blink,.braid{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+#cat .blink{animation-delay:-2s}
+.braid{transform-origin:right;animation:sway 3.7s ease-in-out infinite alternate}
+@keyframes blink{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}}
+@keyframes sway{to{transform:rotate(7deg)}}
+#girl,#pet,.pad,#speech{position:absolute;transform:translate(-50%,-50%)}
+#girl{width:9%;height:19%;min-width:44px}
+#pet{width:8%;height:11%;min-width:44px;min-height:44px}
+#speech{font: bold clamp(16px,1.7vw,26px) var(--hand);white-space:nowrap;pointer-events:none;color:var(--red)}
+#again,#index,#links{position:absolute;font:1.25rem var(--hand);z-index:3}
+#index{right:6%;top:7%;padding:10px;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+#again{right:7%;bottom:3%;z-index:2}
+#links:not([hidden]) ~ #again{display:none}
+#links{z-index:5;right:6%;top:calc(7% + 45px);background:#fff;padding:12px 20px;border:1.5px solid;box-shadow:3px 4px;border-radius:3px;max-height:70svh;overflow:auto}
+#links a{display:block;text-decoration:none;padding:8px 0}
+.pad{width:13%;height:9%;border-radius:50%;min-height:44px}
+.pad.seen:before{content:"✿";color:#ffe078;position:absolute;right:9%;top:36%;font-size:clamp(15px,1.5vw,24px);text-shadow:0 1px 3px #67522b}
+@media(max-aspect-ratio:1/1){
+main{width:100%;height:90svh;aspect-ratio:auto;overflow:hidden}
+h1{top:13%;left:7%;width:62%}
+#scene{width:121%;left:-19%;height:64%;top:23%}
+#speech{font-size:16px}
+#again{bottom:10%}
+}
+dialog{color:inherit;border:1.5px solid;border-radius:3px 8px;box-shadow:5px 5px #191815;padding:clamp(22px,4vw,44px);width:min(92%,680px);max-height:88svh;overscroll-behavior:contain}
+dialog::backdrop{background:#25312d52;backdrop-filter:blur(4px)}
+form{position:sticky;top:0;float:right;z-index:5;font-size:1.85rem}
+form button{width:40px;height:40px;border-radius:50%;background:white}
+small,footer{font:bold 1.25rem var(--hand)}
+h2{font:bold clamp(1.9rem,4vw,2.6rem)/1.15 var(--hand);margin:.55em 0}
+dialog p{font-size:1.05rem;line-height:1.6;margin:.85em 0}
+footer,.demo div{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+footer button,.demo button{border:1.4px solid;padding:6px 12px;border-radius:24px;font-size:1rem}
+dialog button[aria-pressed=true],.demo .go{background:#212c28;color:white}
+dialog.spread{width:min(94%,1000px);background:#fffefb}
+.spread article{display:grid;grid-template-columns:41% 1fr;gap:6%;align-items:start;margin-top:18px}
+.spread h2{margin:0 0 .5em}
+.spread em{font:bold 1.38rem var(--hand);color:var(--red)}
+.snap{position:sticky;top:30px;background:white;padding:10px;box-shadow:1px 3px 12px #31251829;transform:rotate(-2deg);margin:12px 0 18px}
+.snap:before{position:absolute;content:"";background:#eace8aa8;width:35%;height:26px;top:-12px;left:33%;transform:rotate(6deg);z-index:1}
+.frame{display:block;overflow:hidden}
+.snap img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transform-origin:60% 62%;transition:transform .32s}
+.fish.active img{transform:scale(3.12)}
+.caption{display:block;padding:14px 0 4px;font:bold 1.18rem var(--hand)}
+.run.active .caption{color:var(--red)}
+.demo{background:#f1f4ee;padding:16px;margin-top:20px;border-radius:4px}
+.demo p,.demo button{font-size:1rem}
+.demo h3{margin:0 0 12px;font: bold 1.1rem Georgia,serif}
+.demo output{display:block}
+.demo b{color:#96372c}
+.demo .bar{display:block;border-radius:3px;background:#6c877a;height:9px;width:80%;margin:6px 0 12px;transform-origin:left;animation:grow .6s both}
+.demo .over{background:#b74d46;width:100%;animation-delay:.4s}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(max-width:760px){.spread article{display:flex;flex-direction:column;gap:0}.spread article>div{display:contents}.spread h2{order:-1}.snap{position:relative;top:auto;width:min(100%,330px);align-self:center}.spread small{font-size:1.1rem}.run img{aspect-ratio:1.1;object-position:50% 6%}.demo{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
+#paint .ink{stroke-width:2.2}
+#scene{z-index:0}h1{z-index:1;pointer-events:none}
+.projects footer{margin:22px 0;clear:both}
+#glints path{animation:glimmer var(--period) ease-in-out var(--phase) infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes glimmer{0%,100%{opacity:0;transform:translate(-8px,1px) scaleX(.35)}32%{opacity:.32;transform:translate(-1px,0) scaleX(.88)}62%{opacity:.13;transform:translate(5px,1px) scaleX(1.15)}82%{opacity:.23;transform:translate(9px,0) scaleX(.7)}}
+#music{position:absolute;top:7%;right:calc(6% + 79px);z-index:4}
+#bird{display:block;width:58px;height:44px;appearance:none;background:transparent;-webkit-tap-highlight-color:transparent;border-radius:50%}
+#bird svg{display:block;width:100%;overflow:visible;transform-origin:45% 80%;transition:transform .2s ease-out}
+#bird:focus-visible{outline:1.5px dashed #946d32;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#bird:hover:not(.playing) svg{transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:no-preference){#music #bird:active svg{transform:translateY(2px) rotate(8deg) scale(.95);transition-duration:65ms}}
+#song{stroke:#946d32}
+.playing #song{animation:sing 1.8s ease-out infinite}
+@keyframes sing{0%{opacity:0;transform:translate(-3px,4px)}30%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+#player{position:absolute;right:-74px;top:49px;background:#fffefa;padding:18px;border:1.5px solid;border-radius:6px 3px 7px 4px;box-shadow:3px 4px;width:min(312px,88vw);max-height:65svh;overflow:auto}
+#player strong{font: bold 1.34rem var(--hand)}
+#track{overflow-wrap:anywhere;line-height:1.45;font-size:1rem;margin:10px 0 16px}
+#audio{width:100%;margin-bottom:12px}
+
+
+[hidden]{display:none!important}
+@media(max-width:480px){#music,#index{top:1%}#links{top:calc(1% + 45px)}}
+#pond{position:absolute;left:16.7464%;top:55.2604%;width:81.3397%;height:35.7067%;pointer-events:none}
+#paint{overflow:visible;pointer-events:none}
+.pad{min-width:48px;overflow:visible;outline-offset:2px}
+.padName{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;top:50%;min-height:44px;padding:0 4px;white-space:nowrap;transform:translate(calc(-50% + var(--nx)),calc(-50% + var(--ny))) rotate(var(--rot));font:bold clamp(17px, min(2.05vw,3.6svh),32px)/1 var(--hand);color:#201f1c;letter-spacing:-.02em}
+.padName:after{position:absolute;content:"";width:100%;height:7px;top:calc(50% + .58em);background:#b7342a;clip-path:polygon(0 68%,24% 30%,76% 0,100% 17%,97% 35%,60% 43%,9% 94%);transform-origin:left;transform:scaleX(0);transition:transform .25s ease}
+.pad:is(:hover,:focus-visible,:active) .padName:after{transform:scaleX(1)}
+.pad:is(:hover,:focus-visible,:active) .padName{color:#a92e25}
+.pad:focus-visible{outline:2px dashed #462f21}
+#again{bottom:auto;top:18%}
+#glints path{stroke-opacity:.58}
+#wings{transform-origin:0 0;animation:flutter .12s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:scaleX(.48) skewY(9deg)}}
+@media(max-aspect-ratio:1/1){
+ #scene{width:120%;left:-19%;top:22%;height:min(57%,119vw)}
+ .padName{font-size:clamp(15px,3.9vw,24px)}
+ .pad{width:14%;height:8%}
+ #again{top:auto;bottom:2%;font-size:1rem}
+}
+@media(max-width:740px) and (min-aspect-ratio:1/1){.padName{font-size:14px}#scene{top:-5%}}
+@media(prefers-reduced-motion:reduce){#fly{display:none}}
+
+#level{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:0}#volume{flex:1;min-width:0;accent-color:#50695f}#percent{min-width:40px}#player button{font-size:14px;padding:7px 9px}

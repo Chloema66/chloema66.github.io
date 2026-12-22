@@ -1,16 +1,75 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Flow with Ming · About</title><meta name="description" content="Ming Ma — product, AI transformation, and life in Berlin. A small personal corner of the ocean."><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d354b'/%3E%3Ctext x='9' y='47' font-size='55' fill='%23b3eee3'%3E≈%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="/style.css?v=ocean-2"><script src="/content.js" defer></script><script src="/app.js" defer></script></head><body><canvas id="fireworks" aria-hidden="true"></canvas><header><a class="brand" href="/" aria-label="Flow with Ming home"><span aria-hidden="true">≈</span> Flow with Ming</a><nav class="nav" aria-label="Main navigation"><a href="/" aria-current="page">About</a><a href="/work.html" >Work</a><a href="/blog.html" >Blog</a></nav><span class="location">Berlin, DE · <span id="berlin-time"></span></span></header><main><div class="topline"><span class="eyebrow">A little about me</span><span>Click anywhere for a little magic ✧</span></div><div class="layout"><article class="panel bio"><div class="intro"><span class="eyebrow">Hi, I’m Ming.</span><h1>What I’m about.</h1><p class="sub">Product thinking. Practical AI. A curious life.</p></div><h2>Where I'm from</h2>
-      <p>I grew up in China and studied accounting at <b>Central South University</b> in Changsha. Turns out I liked asking <i>why</i> the numbers looked the way they did more than producing them. I also took linear algebra and statistics <span class="redact" tabindex="0">for fun, which nobody believes</span>.</p>
-
-      <h2>What I used to do</h2>
-      <p>Six years as a product manager in Beijing. I launched a short-video app for India at <a class="ext" href="https://www.mi.com" target="_blank" rel="noopener">Xiaomi</a> that grew to 10M daily users, stopped good ads from getting blocked at <a class="ext" href="https://www.kuaishou.com" target="_blank" rel="noopener">Kuaishou</a>, and rebuilt search for <a class="ext" href="https://www.capcut.com" target="_blank" rel="noopener">CapCut</a> at ByteDance, used by 200M+ people a month.</p>
-
-      <h2>What I do now</h2>
-      <p>I'm doing an <b>MBA</b> at <a class="ext" href="https://esmt.berlin" target="_blank" rel="noopener">ESMT Berlin</a>. Before that I built an AI platform at <a class="ext" href="https://www.yodo1.com" target="_blank" rel="noopener">Yodo1 Games</a> that made our ad creative work 20% more efficient, and spent four months on the AI team at <a class="ext" href="https://www.eberspaecher.com" target="_blank" rel="noopener">Eberspächer</a>, where I automated the accounting team's invoice emails in week three. They were genuinely happy about it, which is my favorite metric.</p>
-
-      <h2>Where I'm at now</h2>
-      <p>Berlin. When I'm not working, you'll find me cooking dinner, reading, or walking somewhere with a lot of trees. I'm learning German, and I'd adopt a cat tomorrow if I weren't allergic.</p>
-
-      <h2>What I'm looking for</h2>
-      <p>Teams that want AI to be <b>used</b>, not just demoed. Right now that means a working student role in AI transformation or AI product in Berlin. Long term, I want to help German companies make AI part of how they actually work.</p>
-
-      <div class="contact"><a class="pill primary" href="mailto:mingxin.ma@esmt.berlin">Say hello</a><a class="pill" href="https://www.linkedin.com/in/ming-ma-pm" target="_blank" rel="noopener">LinkedIn</a></div></article><aside class="right" aria-label="Music, videos and photographs"><section class="panel music" id="music-card"><div class="section-head"><h2>On my wavelength</h2><span class="small">♫ &nbsp; Music</span></div><p class="playlist-intro">A slower rhythm for your stay.</p><div id="spotify-player" class="inline-player"><iframe title="Chilled R&B — Spotify playlist" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX2UgsUIg75Vg?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><div class="section-head music-note"><a id="spotify-link" href="https://open.spotify.com/playlist/37i9dQZF1DX2UgsUIg75Vg" target="_blank" rel="noopener">Open in Spotify</a><button class="quiet-btn" data-open="music-dialog">Change playlist</button></div></section><section class="panel video"><div class="section-head"><h2>Through my lens</h2><span class="small">YouTube</span></div><div class="video-screen" id="video-screen"><button class="video-play" data-open="video-dialog" aria-label="Add a YouTube video">＋</button><div class="video-caption"><p>A space for my videos</p><span>Add a YouTube link to preview it here.</span></div></div><div class="section-head music-note"><span id="video-label">Stories, in motion.</span><button class="quiet-btn" data-open="video-dialog">Add video</button></div></section><section class="panel gallery"><div class="section-head"><h2>Little moments</h2><button class="quiet-btn" id="add-photos">Add photos</button></div><input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><div class="photos" id="photos"><button class="photo" data-photo="/ocean.jpg" aria-label="Enlarge ocean photograph"><img src="/ocean.jpg" alt="White foam meeting a turquoise ocean"><span>01 / Sea foam</span></button><button class="photo" data-photo="/ocean.jpg" aria-label="Enlarge ocean detail"><img src="/ocean.jpg" alt="A closer view of deep blue water"><span>02 / Blue details</span></button></div><p class="gallery-note" id="gallery-note">Ocean study · sample images, ready for my own photographs.</p></section><section class="panel hello"><div><strong id="hello-word">你好.</strong><p>中文 · English · Deutsch</p></div><button class="pill" id="hello-next">Say hi</button></section></aside></div><dialog id="music-dialog"><h2>Your soundtrack</h2><p>Paste a Spotify track, album, or playlist link. This preview stays in this browser; send Ming’s final links in the chat to publish them for everyone.</p><form id="music-form"><label for="music-url">Spotify link</label><input id="music-url" type="url" placeholder="https://open.spotify.com/playlist/…" required><p class="status" id="music-error" role="status"></p><div class="actions"><button class="pill" type="button" data-close>Cancel</button><button class="pill primary" type="submit">Preview playlist</button></div></form></dialog><dialog id="video-dialog"><h2>A story in motion</h2><p>Paste a YouTube video or Shorts link. This preview stays in this browser; send the final link in the chat to publish it for everyone.</p><form id="video-form"><label for="video-url">YouTube video link</label><input id="video-url" type="url" placeholder="https://www.youtube.com/watch?v=…" required><p class="status" id="video-error" role="status"></p><div class="actions"><button class="pill" type="button" data-close>Cancel</button><button class="pill primary" type="submit">Preview video</button></div></form></dialog><dialog class="lightbox" id="lightbox"><div class="section-head"><span id="lightbox-caption">Little moments</span><button class="quiet-btn" data-close aria-label="Close photograph">×</button></div><img id="lightbox-img" alt="Expanded photograph"></dialog></main><footer class="footer"><span>© 2026 Ming Ma · A little corner of the ocean.</span><span><a href="https://unsplash.com/photos/an-aerial-view-of-the-ocean-with-waves-zsNrR10moAI" target="_blank" rel="noopener">Ocean photo: Mohamed Uzain</a> · <button class="quiet-btn" id="motion-toggle" aria-pressed="true">Sparkles on</button></span></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ming little garden · Mingxin Ma</title><link rel="stylesheet" href="ming-garden/style.css"></head>
+<body>
+<main>
+<h1><img src="ming-garden/garden.png" alt="ming little garden"></h1>
+<aside id="music">
+<button id="bird" aria-label="Play Gymnopédie No. 1" aria-pressed="false" aria-controls="player" aria-expanded="false" title="Play Gymnopédie No. 1">
+<svg viewBox="0 0 74 52" aria-hidden="true" fill="none" stroke="#231f1a" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<g filter="url(#grain)"><path d="M7 46q18 -4 48 0M32 36l-1 8m7 -9 2 9"/>
+<path fill="#fff" d="M16 30L3 22l9 13Q42 51 49 25L56 22L49 19C47 4 30 9 29 19Q24 26 16 30Z"/>
+<path fill="#27251f" d="M33 23Q30 37 14 32Q23 24 33 23Z"/><circle cx="43" cy="17" r="1.45" fill="#1c1a18"/>
+<path d="M46 24l-4 1" stroke="#d6a332" stroke-width="3"/></g>
+<g id="song"><path d="M60 13V5l9 -2v8"/><path stroke-width="4" d="M58 14h1M67 12h1"/></g>
+</svg></button>
+<div id="player" hidden>
+<strong>Garden music</strong>
+<p id="track" role="status">Erik Satie · Gymnopédie No. 1</p>
+<audio id="audio" src="ming-garden/gymnopedie.mp3" loop preload="none"></audio>
+<label id="level">Volume <input id="volume" type="range" min="0" max="100" value="15"><span id="percent">15%</span></label>
+</div></aside>
+<button id="index" aria-expanded="false" aria-controls="links">index</button>
+<nav id="links" hidden aria-label="Garden index"></nav>
+<div id="scene">
+<canvas id="pond" width="1360" height="336" aria-hidden="true"></canvas>
+<svg id="paint" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<filter id="grain" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".37" numOctaves="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+<clipPath id="water"><path d="M290 661 Q850 492 1515 596L1650 612V910H290Z"/></clipPath>
+</defs>
+<image id="still" href="ming-garden/garden.png" width="1672" height="941" clip-path="url(#water)"/>
+<g id="glints" clip-path="url(#water)"></g><g clip-path="url(#water)" id="ripples"></g>
+<g class="ink" stroke-width="2.2" filter="url(#grain)">
+<path d="M274 658Q850 493 1515 596 M277 628Q850 462 1516 565 M560 563l2 30M799 532l-1 30M1020 526l-2 31M1231 533l-4 30"/>
+</g>
+<g id="leaders" aria-hidden="true" fill="none" stroke="#26291f" stroke-width="1.6" stroke-linecap="round"></g>
+<g id="fly" transform="translate(730 610)" pointer-events="none">
+<g id="wings" stroke="#555740" stroke-width="1.5" fill="#fffeed" fill-opacity=".82">
+<path d="M0 0C-29 -33 -37 -13 0 0C-32 -11 -36 6 0 0 M0 0C27 -35 37 -16 0 0C36 -13 35 2 0 0"/>
+</g><path d="M0 -5L0 4L2 22" stroke="#524e33" stroke-width="3" stroke-linecap="round"/><circle cy="-5" r="3.6" fill="#ae662b"/></g>
+</svg>
+<svg id="actors" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+<g id="ming" class="ink" filter="url(#grain)">
+<g id="figure">
+<path id="legA"/><path id="legB"/>
+<g id="chest">
+<path id="armA"/>
+<path fill="white" d="M-5 -116L-34 -49L34 -53L1 -116Z"/>
+<g id="face">
+<g class="braid" stroke-width="7" stroke-dasharray="5 3"><path d="M-22 -143Q-47 -112 -96 -133M-20 -136Q-24 -108 -78 -89"/><path d="M-95 -133l-8 -7m8 7l-10 3m27 41l-10 -3m10 3l-6 7" stroke-width="3"/></g>
+<path fill="white" d="M-26 -131C-46 -165 15 -192 35 -159C54 -124 0 -99 -26 -131Z"/>
+<path fill="#171717" d="M29 -165Q11 -167 -7 -136Q-13 -119 -28 -119C-51 -147 -18 -192 29 -165"/>
+<path stroke="white" opacity=".65" stroke-width="1.2" d="M-28 -134Q-27 -158 5 -170M-31 -144L-22 -159M-15 -141L5 -161"/>
+<g class="blink" stroke-width="4.6"><path d="M14 -143v1M29 -147v1"/></g>
+<g fill="#f6cb32" stroke="#af8312" stroke-width="1" transform="translate(-32 -149)">
+<path d="M0 0C-21 3 -12 -15 -3 -5C-8 -23 11 -15 4 -5C18 -15 18 4 6 2C18 13 1 18 1 5C-6 23 -17 5 0 0"/><circle r="3" fill="white"/></g>
+</g><path id="armB"/>
+</g></g></g>
+<g id="cat" class="ink" filter="url(#grain)" stroke-width="3">
+<g id="kitty">
+<path id="tail" stroke-width="10"/><path id="tailWhite" stroke="white" stroke-width="5"/>
+<path id="body" fill="white"/><path id="paws"/>
+<g id="head">
+<path d="M-23 0L-17 -25L-7 -14L7 -14L18 -23L19 0C24 24 -27 24 -23 0Z" fill="white"/>
+<path stroke-width="1.6" d="M-19 4l-15 -4m15 8l-14 1m15 2l-10 6M14 5l11 -3m-11 7l13 2"/>
+<g class="blink" stroke-width="4.7"><path d="M-15 0v1M-3 0v1"/></g><path d="M-11 6h2" stroke-width="2"/>
+</g></g></g>
+<path class="ink" id="embrace"/>
+</svg>
+<button id="girl" aria-label="About Mingxin" data-id="me"></button><button id="pet" aria-label="Pet the cat"></button>
+<span id="speech" role="status"></span>
+<div id="pads" aria-label="Explore the garden"></div>
+</div>
+<button id="again" hidden>walk again</button>
+</main>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><small></small><article></article><footer></footer></dialog>
+<script src="ming-garden/stories.js"></script><script src="ming-garden/garden.js"></script></body></html>
